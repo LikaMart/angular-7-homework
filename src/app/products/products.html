@@ -1,0 +1,40 @@
+<div class="page">
+  <h1>პროდუქტების მაღაზია</h1>
+
+  @if (cart.length > 0) {
+    <div class="cart-info">🛒 კალათაში: {{ cart.length }} პროდუქტი</div>
+  }
+
+  <div class="products-grid">
+    @for (product of products; track product.name) {
+      <div
+        class="card"
+        [ngClass]="{
+          'in-stock': product.stock > 0,
+          'out-of-stock': product.stock === 0,
+        }"
+      >
+        <div class="card-header">
+          <span class="category">{{ product.category }}</span>
+          <h2 class="product-name">{{ product.name }}</h2>
+        </div>
+
+        <div class="card-body">
+          <p class="price" [ngStyle]="{ color: getPriceColor(product.price) }">
+            {{ product.price }}₾
+          </p>
+
+          <p class="stock-info">მარაგი: {{ product.stock }} ც.</p>
+        </div>
+
+        <div class="card-footer">
+          @if (product.stock > 0) {
+            <button class="btn-add" (click)="addToCart(product)">კალათაში დამატება</button>
+          } @else {
+            <p class="out-of-stock-text">მარაგი ამოიწურა</p>
+          }
+        </div>
+      </div>
+    }
+  </div>
+</div>
